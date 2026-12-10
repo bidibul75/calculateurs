@@ -794,4 +794,66 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get percentageTotal => 'Totaal met fooi';
+
+  @override
+  String get menuSubSectionBourse => 'Beurs';
+
+  @override
+  String get menuStockPru => 'GKK & bijkoop';
+
+  @override
+  String get stockPruTitle => 'GKK-calculator';
+
+  @override
+  String get stockPruModeClassic => 'Nieuwe GKK';
+
+  @override
+  String get stockPruModeTarget => 'Doel-GKK';
+
+  @override
+  String get stockPruCurrentQty => 'Huidige aandelen';
+
+  @override
+  String get stockPruCurrentPru => 'Huidige GKK';
+
+  @override
+  String get stockPruBuyQty => 'Aankoophoeveelheid';
+
+  @override
+  String get stockPruBuyPrice => 'Aankoopkoers';
+
+  @override
+  String get stockPruFees => 'Courtage';
+
+  @override
+  String get stockPruTargetPru => 'Doel-GKK';
+
+  @override
+  String get stockPruNewQty => 'Nieuw aantal aandelen';
+
+  @override
+  String get stockPruNewPru => 'Nieuwe GKK';
+
+  @override
+  String get stockPruTotalInvested => 'Totaal belegd';
+
+  @override
+  String get stockPruVariation => 'GKK-wijziging';
+
+  @override
+  String get stockPruSharesToBuy => 'Te kopen aandelen';
+
+  @override
+  String get stockPruCapitalNeeded => 'Benodigd kapitaal';
+
+  @override
+  String get stockPruErrorInvalidQty => 'Voer een geldig aantal aandelen in.';
+
+  @override
+  String get stockPruErrorImpossibleTarget =>
+      'Deze doel-GKK is niet haalbaar met de gegeven koers.';
+
+  @override
+  String get stockPruErrorTargetEqualsPrice =>
+      'Doel-GKK moet verschillen van de marktkoers.';
 }

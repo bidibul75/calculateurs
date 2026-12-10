@@ -18,11 +18,15 @@ class ModuleMenuItem {
   final String routeName;
   final String label;
 
+  /// Optional nested group under a section (e.g. Bourse under Finances).
+  final String? subSectionKey;
+
   const ModuleMenuItem({
     this.icon,
     required this.section,
     required this.routeName,
     required this.label,
+    this.subSectionKey,
   });
 }
 
@@ -106,7 +110,21 @@ List<ModuleMenuItem> buildModuleMenuCatalog(AppLocalizations l10n) {
       routeName: AppRoutes.percentage,
       label: l10n.menuPercentage,
     ),
+    ModuleMenuItem(
+      icon: const Icon(Icons.show_chart),
+      section: ModuleSection.finance,
+      routeName: AppRoutes.stockPru,
+      label: l10n.menuStockPru,
+      subSectionKey: 'bourse',
+    ),
   ];
+}
+
+String? subSectionTitle(String? key, AppLocalizations l10n) {
+  return switch (key) {
+    'bourse' => l10n.menuSubSectionBourse,
+    _ => null,
+  };
 }
 
 String sectionTitle(ModuleSection section, AppLocalizations l10n) {

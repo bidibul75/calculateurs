@@ -802,4 +802,66 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get percentageTotal => 'Gesamt mit Trinkgeld';
+
+  @override
+  String get menuSubSectionBourse => 'Börse';
+
+  @override
+  String get menuStockPru => 'Einstandspreis & Nachkauf';
+
+  @override
+  String get stockPruTitle => 'Einstandspreis-Rechner';
+
+  @override
+  String get stockPruModeClassic => 'Neuer Einstandspreis';
+
+  @override
+  String get stockPruModeTarget => 'Ziel-Einstandspreis';
+
+  @override
+  String get stockPruCurrentQty => 'Aktuelle Aktien';
+
+  @override
+  String get stockPruCurrentPru => 'Aktueller Einstandspreis';
+
+  @override
+  String get stockPruBuyQty => 'Kaufmenge';
+
+  @override
+  String get stockPruBuyPrice => 'Kaufkurs';
+
+  @override
+  String get stockPruFees => 'Ordergebühren';
+
+  @override
+  String get stockPruTargetPru => 'Ziel-Einstandspreis';
+
+  @override
+  String get stockPruNewQty => 'Neue Stückzahl';
+
+  @override
+  String get stockPruNewPru => 'Neuer Einstandspreis';
+
+  @override
+  String get stockPruTotalInvested => 'Investierter Gesamtbetrag';
+
+  @override
+  String get stockPruVariation => 'Änderung Einstandspreis';
+
+  @override
+  String get stockPruSharesToBuy => 'Zu kaufende Aktien';
+
+  @override
+  String get stockPruCapitalNeeded => 'Benötigtes Kapital';
+
+  @override
+  String get stockPruErrorInvalidQty => 'Gültige Aktienanzahl eingeben.';
+
+  @override
+  String get stockPruErrorImpossibleTarget =>
+      'Dieses Ziel ist mit dem Marktkurs nicht erreichbar.';
+
+  @override
+  String get stockPruErrorTargetEqualsPrice =>
+      'Ziel-Einstandspreis muss vom Marktkurs abweichen.';
 }

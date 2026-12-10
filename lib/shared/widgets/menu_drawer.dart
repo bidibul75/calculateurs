@@ -135,6 +135,49 @@ class MenuDrawer extends StatelessWidget {
     Navigator.of(context, rootNavigator: true).pushNamed(routeName);
   }
 
+  List<Widget> _buildSectionChildren(
+    BuildContext context,
+    BuildContext sheetContext,
+    AppLocalizations l10n,
+    List<ModuleMenuItem> modules,
+  ) {
+    final direct = modules.where((m) => m.subSectionKey == null).toList();
+    final grouped = <String, List<ModuleMenuItem>>{};
+    for (final module in modules.where((m) => m.subSectionKey != null)) {
+      grouped.putIfAbsent(module.subSectionKey!, () => []).add(module);
+    }
+
+    return [
+      for (final module in direct)
+        ListTile(
+          contentPadding: const EdgeInsets.only(left: 56, right: 16),
+          leading: module.icon,
+          title: Text(module.label),
+          onTap: () {
+            Navigator.of(sheetContext).pop();
+            _navigateToRoute(context, module.routeName);
+          },
+        ),
+      for (final entry in grouped.entries)
+        ExpansionTile(
+          leading: const Icon(Icons.candlestick_chart_outlined),
+          title: Text(subSectionTitle(entry.key, l10n) ?? entry.key),
+          children: [
+            for (final module in entry.value)
+              ListTile(
+                contentPadding: const EdgeInsets.only(left: 72, right: 16),
+                leading: module.icon,
+                title: Text(module.label),
+                onTap: () {
+                  Navigator.of(sheetContext).pop();
+                  _navigateToRoute(context, module.routeName);
+                },
+              ),
+          ],
+        ),
+    ];
+  }
+
   List<Widget> _buildMenuTiles(
     BuildContext context,
     BuildContext sheetContext,
@@ -218,16 +261,12 @@ class MenuDrawer extends StatelessWidget {
           leading: const Icon(Icons.account_balance_wallet_outlined),
           title: Text(sectionTitle(ModuleSection.finance, l10n)),
           children: [
-            for (final module in financeModules)
-              ListTile(
-                contentPadding: const EdgeInsets.only(left: 56, right: 16),
-                leading: module.icon,
-                title: Text(module.label),
-                onTap: () {
-                  Navigator.of(sheetContext).pop();
-                  _navigateToRoute(context, module.routeName);
-                },
-              ),
+            ..._buildSectionChildren(
+              context,
+              sheetContext,
+              l10n,
+              financeModules,
+            ),
           ],
         ),
       if (conversionModules.isNotEmpty)

@@ -328,5 +328,26 @@
   "percentageBill": "Rekeningbedrag",
   "percentageTipRate": "Fooipercentage",
   "percentageTipAmount": "Fooibedrag",
-  "percentageTotal": "Totaal met fooi"
+  "percentageTotal": "Totaal met fooi",
+  "menuSubSectionBourse": "Beurs",
+  "menuStockPru": "GKK & bijkoop",
+  "stockPruTitle": "GKK-calculator",
+  "stockPruModeClassic": "Nieuwe GKK",
+  "stockPruModeTarget": "Doel-GKK",
+  "stockPruCurrentQty": "Huidige aandelen",
+  "stockPruCurrentPru": "Huidige GKK",
+  "stockPruBuyQty": "Aankoophoeveelheid",
+  "stockPruBuyPrice": "Aankoopkoers",
+  "stockPruFees": "Courtage",
+  "stockPruTargetPru": "Doel-GKK",
+  "stockPruNewQty": "Nieuw aantal aandelen",
+  "stockPruNewPru": "Nieuwe GKK",
+  "stockPruTotalInvested": "Totaal belegd",
+  "stockPruVariation": "GKK-wijziging",
+  "stockPruSharesToBuy": "Te kopen aandelen",
+  "stockPruCapitalNeeded": "Benodigd kapitaal",
+  "stockPruErrorInvalidQty": "Voer een geldig aantal aandelen in.",
+  "stockPruErrorImpossibleTarget": "Deze doel-GKK is niet haalbaar met de gegeven koers.",
+  "stockPruErrorTargetEqualsPrice": "Doel-GKK moet verschillen van de marktkoers."
 }
+

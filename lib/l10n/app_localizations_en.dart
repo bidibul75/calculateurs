@@ -793,4 +793,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get percentageTotal => 'Total with tip';
+
+  @override
+  String get menuSubSectionBourse => 'Stocks';
+
+  @override
+  String get menuStockPru => 'PRU & reinforcement';
+
+  @override
+  String get stockPruTitle => 'PRU calculator';
+
+  @override
+  String get stockPruModeClassic => 'New PRU';
+
+  @override
+  String get stockPruModeTarget => 'Target PRU';
+
+  @override
+  String get stockPruCurrentQty => 'Current shares';
+
+  @override
+  String get stockPruCurrentPru => 'Current PRU';
+
+  @override
+  String get stockPruBuyQty => 'Shares to buy';
+
+  @override
+  String get stockPruBuyPrice => 'Purchase price';
+
+  @override
+  String get stockPruFees => 'Brokerage fees';
+
+  @override
+  String get stockPruTargetPru => 'Target PRU';
+
+  @override
+  String get stockPruNewQty => 'New share count';
+
+  @override
+  String get stockPruNewPru => 'New PRU';
+
+  @override
+  String get stockPruTotalInvested => 'Total invested';
+
+  @override
+  String get stockPruVariation => 'PRU change';
+
+  @override
+  String get stockPruSharesToBuy => 'Shares to buy';
+
+  @override
+  String get stockPruCapitalNeeded => 'Capital needed';
+
+  @override
+  String get stockPruErrorInvalidQty => 'Enter a valid number of shares.';
+
+  @override
+  String get stockPruErrorImpossibleTarget =>
+      'This target PRU cannot be reached with the given market price.';
+
+  @override
+  String get stockPruErrorTargetEqualsPrice =>
+      'Target PRU must differ from the market price.';
 }
