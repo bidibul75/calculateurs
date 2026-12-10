@@ -335,5 +335,29 @@
   "percentageBill": "Bill amount",
   "percentageTipRate": "Tip rate",
   "percentageTipAmount": "Tip amount",
-  "percentageTotal": "Total with tip"
+  "percentageTotal": "Total with tip",
+
+  "@_module.finance.stock_pru": {
+    "description": "Module vocabulary: Finance > Stocks > Average cost (PRU)"
+  },
+  "menuSubSectionBourse": "Stocks",
+  "menuStockPru": "PRU & reinforcement",
+  "stockPruTitle": "PRU calculator",
+  "stockPruModeClassic": "New PRU",
+  "stockPruModeTarget": "Target PRU",
+  "stockPruCurrentQty": "Current shares",
+  "stockPruCurrentPru": "Current PRU",
+  "stockPruBuyQty": "Shares to buy",
+  "stockPruBuyPrice": "Purchase price",
+  "stockPruFees": "Brokerage fees",
+  "stockPruTargetPru": "Target PRU",
+  "stockPruNewQty": "New share count",
+  "stockPruNewPru": "New PRU",
+  "stockPruTotalInvested": "Total invested",
+  "stockPruVariation": "PRU change",
+  "stockPruSharesToBuy": "Shares to buy",
+  "stockPruCapitalNeeded": "Capital needed",
+  "stockPruErrorInvalidQty": "Enter a valid number of shares.",
+  "stockPruErrorImpossibleTarget": "This target PRU cannot be reached with the given market price.",
+  "stockPruErrorTargetEqualsPrice": "Target PRU must differ from the market price."
 }

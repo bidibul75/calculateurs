@@ -335,5 +335,29 @@
   "percentageBill": "Montant de l'addition",
   "percentageTipRate": "Taux pourboire",
   "percentageTipAmount": "Montant pourboire",
-  "percentageTotal": "Total avec pourboire"
+  "percentageTotal": "Total avec pourboire",
+
+  "@_module.finance.stock_pru": {
+    "description": "Vocabulaire module : Finances > Bourse > PRU"
+  },
+  "menuSubSectionBourse": "Bourse",
+  "menuStockPru": "PRU & renforcement",
+  "stockPruTitle": "Calculateur de PRU",
+  "stockPruModeClassic": "Nouveau PRU",
+  "stockPruModeTarget": "Objectif PRU",
+  "stockPruCurrentQty": "Nombre d'actions",
+  "stockPruCurrentPru": "PRU actuel",
+  "stockPruBuyQty": "Quantité à acheter",
+  "stockPruBuyPrice": "Cours d'achat",
+  "stockPruFees": "Frais de courtage",
+  "stockPruTargetPru": "PRU objectif",
+  "stockPruNewQty": "Nouveau nombre d'actions",
+  "stockPruNewPru": "Nouveau PRU",
+  "stockPruTotalInvested": "Montant total investi",
+  "stockPruVariation": "Variation du PRU",
+  "stockPruSharesToBuy": "Actions à acheter",
+  "stockPruCapitalNeeded": "Capital nécessaire",
+  "stockPruErrorInvalidQty": "Saisissez un nombre d'actions valide.",
+  "stockPruErrorImpossibleTarget": "Cet objectif de PRU est impossible avec le cours saisi.",
+  "stockPruErrorTargetEqualsPrice": "Le PRU objectif doit être différent du cours."
 }

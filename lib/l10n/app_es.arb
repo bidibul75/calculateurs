@@ -332,5 +332,26 @@
   "percentageBill": "Importe de la cuenta",
   "percentageTipRate": "Porcentaje de propina",
   "percentageTipAmount": "Importe de la propina",
-  "percentageTotal": "Total con propina"
+  "percentageTotal": "Total con propina",
+  "menuSubSectionBourse": "Bolsa",
+  "menuStockPru": "PRU y refuerzo",
+  "stockPruTitle": "Calculadora de PRU",
+  "stockPruModeClassic": "Nuevo PRU",
+  "stockPruModeTarget": "PRU objetivo",
+  "stockPruCurrentQty": "Acciones actuales",
+  "stockPruCurrentPru": "PRU actual",
+  "stockPruBuyQty": "Cantidad a comprar",
+  "stockPruBuyPrice": "Precio de compra",
+  "stockPruFees": "Comisiones",
+  "stockPruTargetPru": "PRU objetivo",
+  "stockPruNewQty": "Nuevo número de acciones",
+  "stockPruNewPru": "Nuevo PRU",
+  "stockPruTotalInvested": "Total invertido",
+  "stockPruVariation": "Variación del PRU",
+  "stockPruSharesToBuy": "Acciones a comprar",
+  "stockPruCapitalNeeded": "Capital necesario",
+  "stockPruErrorInvalidQty": "Introduzca un número válido de acciones.",
+  "stockPruErrorImpossibleTarget": "Este PRU objetivo no se puede alcanzar con el precio dado.",
+  "stockPruErrorTargetEqualsPrice": "El PRU objetivo debe diferir del precio de mercado."
 }
+

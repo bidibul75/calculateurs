@@ -1631,6 +1631,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total with tip'**
   String get percentageTotal;
+
+  /// No description provided for @menuSubSectionBourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Stocks'**
+  String get menuSubSectionBourse;
+
+  /// No description provided for @menuStockPru.
+  ///
+  /// In en, this message translates to:
+  /// **'PRU & reinforcement'**
+  String get menuStockPru;
+
+  /// No description provided for @stockPruTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PRU calculator'**
+  String get stockPruTitle;
+
+  /// No description provided for @stockPruModeClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'New PRU'**
+  String get stockPruModeClassic;
+
+  /// No description provided for @stockPruModeTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target PRU'**
+  String get stockPruModeTarget;
+
+  /// No description provided for @stockPruCurrentQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Current shares'**
+  String get stockPruCurrentQty;
+
+  /// No description provided for @stockPruCurrentPru.
+  ///
+  /// In en, this message translates to:
+  /// **'Current PRU'**
+  String get stockPruCurrentPru;
+
+  /// No description provided for @stockPruBuyQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares to buy'**
+  String get stockPruBuyQty;
+
+  /// No description provided for @stockPruBuyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price'**
+  String get stockPruBuyPrice;
+
+  /// No description provided for @stockPruFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Brokerage fees'**
+  String get stockPruFees;
+
+  /// No description provided for @stockPruTargetPru.
+  ///
+  /// In en, this message translates to:
+  /// **'Target PRU'**
+  String get stockPruTargetPru;
+
+  /// No description provided for @stockPruNewQty.
+  ///
+  /// In en, this message translates to:
+  /// **'New share count'**
+  String get stockPruNewQty;
+
+  /// No description provided for @stockPruNewPru.
+  ///
+  /// In en, this message translates to:
+  /// **'New PRU'**
+  String get stockPruNewPru;
+
+  /// No description provided for @stockPruTotalInvested.
+  ///
+  /// In en, this message translates to:
+  /// **'Total invested'**
+  String get stockPruTotalInvested;
+
+  /// No description provided for @stockPruVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'PRU change'**
+  String get stockPruVariation;
+
+  /// No description provided for @stockPruSharesToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares to buy'**
+  String get stockPruSharesToBuy;
+
+  /// No description provided for @stockPruCapitalNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Capital needed'**
+  String get stockPruCapitalNeeded;
+
+  /// No description provided for @stockPruErrorInvalidQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number of shares.'**
+  String get stockPruErrorInvalidQty;
+
+  /// No description provided for @stockPruErrorImpossibleTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'This target PRU cannot be reached with the given market price.'**
+  String get stockPruErrorImpossibleTarget;
+
+  /// No description provided for @stockPruErrorTargetEqualsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Target PRU must differ from the market price.'**
+  String get stockPruErrorTargetEqualsPrice;
 }
 
 class _AppLocalizationsDelegate

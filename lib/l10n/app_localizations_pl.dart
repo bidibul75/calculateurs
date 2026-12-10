@@ -792,4 +792,66 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get percentageTotal => 'Suma z napiwkiem';
+
+  @override
+  String get menuSubSectionBourse => 'Giełda';
+
+  @override
+  String get menuStockPru => 'PRU i dokupienie';
+
+  @override
+  String get stockPruTitle => 'Kalkulator PRU';
+
+  @override
+  String get stockPruModeClassic => 'Nowy PRU';
+
+  @override
+  String get stockPruModeTarget => 'Docelowy PRU';
+
+  @override
+  String get stockPruCurrentQty => 'Obecne akcje';
+
+  @override
+  String get stockPruCurrentPru => 'Obecny PRU';
+
+  @override
+  String get stockPruBuyQty => 'Ilość do kupienia';
+
+  @override
+  String get stockPruBuyPrice => 'Cena zakupu';
+
+  @override
+  String get stockPruFees => 'Prowizja';
+
+  @override
+  String get stockPruTargetPru => 'Docelowy PRU';
+
+  @override
+  String get stockPruNewQty => 'Nowa liczba akcji';
+
+  @override
+  String get stockPruNewPru => 'Nowy PRU';
+
+  @override
+  String get stockPruTotalInvested => 'Całkowita inwestycja';
+
+  @override
+  String get stockPruVariation => 'Zmiana PRU';
+
+  @override
+  String get stockPruSharesToBuy => 'Akcje do kupienia';
+
+  @override
+  String get stockPruCapitalNeeded => 'Wymagany kapitał';
+
+  @override
+  String get stockPruErrorInvalidQty => 'Podaj prawidłową liczbę akcji.';
+
+  @override
+  String get stockPruErrorImpossibleTarget =>
+      'Tego docelowego PRU nie da się osiągnąć przy podanej cenie.';
+
+  @override
+  String get stockPruErrorTargetEqualsPrice =>
+      'Docelowy PRU musi różnić się od ceny rynkowej.';
 }

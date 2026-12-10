@@ -794,4 +794,66 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get percentageTotal => 'Bahşişli toplam';
+
+  @override
+  String get menuSubSectionBourse => 'Borsa';
+
+  @override
+  String get menuStockPru => 'Maliyet & takviye';
+
+  @override
+  String get stockPruTitle => 'PRU hesaplayıcı';
+
+  @override
+  String get stockPruModeClassic => 'Yeni PRU';
+
+  @override
+  String get stockPruModeTarget => 'Hedef PRU';
+
+  @override
+  String get stockPruCurrentQty => 'Mevcut hisse';
+
+  @override
+  String get stockPruCurrentPru => 'Mevcut PRU';
+
+  @override
+  String get stockPruBuyQty => 'Alınacak miktar';
+
+  @override
+  String get stockPruBuyPrice => 'Alış fiyatı';
+
+  @override
+  String get stockPruFees => 'Komisyon';
+
+  @override
+  String get stockPruTargetPru => 'Hedef PRU';
+
+  @override
+  String get stockPruNewQty => 'Yeni hisse adedi';
+
+  @override
+  String get stockPruNewPru => 'Yeni PRU';
+
+  @override
+  String get stockPruTotalInvested => 'Toplam yatırım';
+
+  @override
+  String get stockPruVariation => 'PRU değişimi';
+
+  @override
+  String get stockPruSharesToBuy => 'Alınacak hisse';
+
+  @override
+  String get stockPruCapitalNeeded => 'Gerekli sermaye';
+
+  @override
+  String get stockPruErrorInvalidQty => 'Geçerli bir hisse adedi girin.';
+
+  @override
+  String get stockPruErrorImpossibleTarget =>
+      'Bu hedef PRU verilen fiyatla ulaşılamaz.';
+
+  @override
+  String get stockPruErrorTargetEqualsPrice =>
+      'Hedef PRU piyasa fiyatından farklı olmalıdır.';
 }

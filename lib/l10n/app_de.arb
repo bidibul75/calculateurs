@@ -328,5 +328,26 @@
   "percentageBill": "Rechnungsbetrag",
   "percentageTipRate": "Trinkgeldsatz",
   "percentageTipAmount": "Trinkgeldbetrag",
-  "percentageTotal": "Gesamt mit Trinkgeld"
+  "percentageTotal": "Gesamt mit Trinkgeld",
+  "menuSubSectionBourse": "Börse",
+  "menuStockPru": "Einstandspreis & Nachkauf",
+  "stockPruTitle": "Einstandspreis-Rechner",
+  "stockPruModeClassic": "Neuer Einstandspreis",
+  "stockPruModeTarget": "Ziel-Einstandspreis",
+  "stockPruCurrentQty": "Aktuelle Aktien",
+  "stockPruCurrentPru": "Aktueller Einstandspreis",
+  "stockPruBuyQty": "Kaufmenge",
+  "stockPruBuyPrice": "Kaufkurs",
+  "stockPruFees": "Ordergebühren",
+  "stockPruTargetPru": "Ziel-Einstandspreis",
+  "stockPruNewQty": "Neue Stückzahl",
+  "stockPruNewPru": "Neuer Einstandspreis",
+  "stockPruTotalInvested": "Investierter Gesamtbetrag",
+  "stockPruVariation": "Änderung Einstandspreis",
+  "stockPruSharesToBuy": "Zu kaufende Aktien",
+  "stockPruCapitalNeeded": "Benötigtes Kapital",
+  "stockPruErrorInvalidQty": "Gültige Aktienanzahl eingeben.",
+  "stockPruErrorImpossibleTarget": "Dieses Ziel ist mit dem Marktkurs nicht erreichbar.",
+  "stockPruErrorTargetEqualsPrice": "Ziel-Einstandspreis muss vom Marktkurs abweichen."
 }
+
