@@ -26,9 +26,15 @@ class _StockPruScreenState extends State<StockPruScreen> {
   static const Key _saveButtonKey = ValueKey<String>('stock_pru.save');
 
   final StockPruController _controller = StockPruController();
-  final shared_theme.ThemeManager _themeManager = GetIt.I<shared_theme.ThemeManager>();
+  final shared_theme.ThemeManager _themeManager =
+      GetIt.I<shared_theme.ThemeManager>();
   final symbols = GetIt.I<LocalNumberSymbols>();
-  final FocusNode _keyboardFocusNode = FocusNode(debugLabel: 'stock_pru_keyboard_focus');
+  final FocusNode _keyboardFocusNode = FocusNode(
+    debugLabel: 'stock_pru_keyboard_focus',
+  );
+  final ScrollController _scrollController = ScrollController();
+  bool _canScrollUp = false;
+  bool _canScrollDown = false;
   bool _isRestored = false;
 
   @override
@@ -36,9 +42,11 @@ class _StockPruScreenState extends State<StockPruScreen> {
     super.initState();
     _controller.addListener(_updateUI);
     _themeManager.addListener(_updateUI);
+    _scrollController.addListener(_updateScrollIndicators);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _keyboardFocusNode.requestFocus();
+        _updateScrollIndicators();
       }
     });
   }
@@ -56,6 +64,9 @@ class _StockPruScreenState extends State<StockPruScreen> {
   void dispose() {
     _controller.removeListener(_updateUI);
     _themeManager.removeListener(_updateUI);
+    _scrollController
+      ..removeListener(_updateScrollIndicators)
+      ..dispose();
     _keyboardFocusNode.dispose();
     _controller.dispose();
     super.dispose();
@@ -63,6 +74,34 @@ class _StockPruScreenState extends State<StockPruScreen> {
 
   void _updateUI() {
     setState(() {});
+  }
+
+  void _updateScrollIndicators() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (!position.hasContentDimensions) return;
+
+    final canScrollUp = position.pixels > 1;
+    final canScrollDown = position.pixels < position.maxScrollExtent - 1;
+    if (canScrollUp == _canScrollUp && canScrollDown == _canScrollDown) return;
+
+    setState(() {
+      _canScrollUp = canScrollUp;
+      _canScrollDown = canScrollDown;
+    });
+  }
+
+  void _scrollToIndicatorDirection() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    final target = _canScrollDown ? position.maxScrollExtent : 0.0;
+    unawaited(
+      _scrollController.animateTo(
+        target,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      ),
+    );
   }
 
   void _requestKeyboardFocus() {
@@ -86,19 +125,19 @@ class _StockPruScreenState extends State<StockPruScreen> {
   List<StockPruField> _inputFieldsForMode(StockPruMode mode) {
     return switch (mode) {
       StockPruMode.classic => [
-          StockPruField.currentQty,
-          StockPruField.currentPru,
-          StockPruField.buyQty,
-          StockPruField.buyPrice,
-          StockPruField.fees,
-        ],
+        StockPruField.currentQty,
+        StockPruField.currentPru,
+        StockPruField.buyQty,
+        StockPruField.buyPrice,
+        StockPruField.fees,
+      ],
       StockPruMode.target => [
-          StockPruField.currentQty,
-          StockPruField.currentPru,
-          StockPruField.buyPrice,
-          StockPruField.targetPru,
-          StockPruField.fees,
-        ],
+        StockPruField.currentQty,
+        StockPruField.currentPru,
+        StockPruField.buyPrice,
+        StockPruField.targetPru,
+        StockPruField.fees,
+      ],
     };
   }
 
@@ -136,10 +175,7 @@ class _StockPruScreenState extends State<StockPruScreen> {
 
   String _buildReport(AppLocalizations l10n) {
     final state = _controller.state;
-    final lines = <String>[
-      l10n.stockPruTitle,
-      _modeLabel(l10n, state.mode),
-    ];
+    final lines = <String>[l10n.stockPruTitle, _modeLabel(l10n, state.mode)];
 
     for (final field in _inputFieldsForMode(state.mode)) {
       lines.add('${_fieldLabel(l10n, field)}: ${_fieldValue(field)}');
@@ -205,12 +241,16 @@ class _StockPruScreenState extends State<StockPruScreen> {
       selectedColor: _themeManager.buttonGroupColor.withAlpha(180),
       checkmarkColor: _themeManager.buttonTextColor,
       labelStyle: TextStyle(
-        color: selected ? _themeManager.buttonTextColor : _themeManager.displayTextColor,
+        color: selected
+            ? _themeManager.buttonTextColor
+            : _themeManager.displayTextColor,
         fontWeight: FontWeight.w600,
       ),
       backgroundColor: Colors.white.withAlpha(160),
       side: BorderSide(
-        color: selected ? _themeManager.buttonGroupColor : Colors.grey.withAlpha(100),
+        color: selected
+            ? _themeManager.buttonGroupColor
+            : Colors.grey.withAlpha(100),
       ),
     );
   }
@@ -218,15 +258,23 @@ class _StockPruScreenState extends State<StockPruScreen> {
   Widget _buildFieldCard(AppLocalizations l10n, StockPruField field) {
     final bool isPhone = MediaQuery.sizeOf(context).width < 600;
     final bool isActive = _controller.state.activeField == field;
-    final Color borderColor = isActive ? _themeManager.buttonGroupColor : Colors.grey.withAlpha(100);
-    final Color backgroundColor = isActive ? Colors.white.withAlpha(210) : Colors.white.withAlpha(150);
+    final Color borderColor = isActive
+        ? _themeManager.buttonGroupColor
+        : Colors.grey.withAlpha(100);
+    final Color backgroundColor = isActive
+        ? Colors.white.withAlpha(210)
+        : Colors.white.withAlpha(150);
     final double titleFontSize = isPhone ? 12.5 : 14.5;
-    final double valueFontSize = isPhone ? (isActive ? 20 : 18) : (isActive ? 26 : 22);
+    final double valueFontSize = isPhone
+        ? (isActive ? 20 : 18)
+        : (isActive ? 26 : 22);
     final EdgeInsets cardPadding = isPhone
         ? const EdgeInsets.symmetric(horizontal: 10, vertical: 8)
         : const EdgeInsets.symmetric(horizontal: 12, vertical: 10);
     final double cardMinHeight = isPhone ? 48 : 58;
-    final String value = isActive ? _controller.state.currentInput : _fieldValue(field);
+    final String value = isActive
+        ? _controller.state.currentInput
+        : _fieldValue(field);
 
     return InkWell(
       onTap: () {
@@ -266,7 +314,9 @@ class _StockPruScreenState extends State<StockPruScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: isActive ? _themeManager.displayTextColor : _themeManager.displayTextColor.withAlpha(230),
+                    color: isActive
+                        ? _themeManager.displayTextColor
+                        : _themeManager.displayTextColor.withAlpha(230),
                     fontSize: valueFontSize,
                     fontWeight: FontWeight.bold,
                   ),
@@ -293,7 +343,10 @@ class _StockPruScreenState extends State<StockPruScreen> {
       decoration: BoxDecoration(
         color: _themeManager.buttonGroupColor.withAlpha(40),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: _themeManager.buttonGroupColor.withAlpha(120), width: 1.4),
+        border: Border.all(
+          color: _themeManager.buttonGroupColor.withAlpha(120),
+          width: 1.4,
+        ),
       ),
       child: Row(
         children: [
@@ -401,11 +454,16 @@ class _StockPruScreenState extends State<StockPruScreen> {
     final double bottomInset = MediaQuery.paddingOf(context).bottom;
     final bool isDesktopLike = mediaSize.width >= 768;
     final bool isPhone = mediaSize.width < 600;
-    final double keyboardBottomPadding =
-        isPhone ? (bottomInset + 28.0).clamp(28.0, 56.0).toDouble() : 50.0;
-    final double keyboardHeight = (mediaSize.height * (isDesktopLike ? 0.34 : (isPhone ? 0.34 : 0.48)))
-        .clamp(isDesktopLike ? 240.0 : (isPhone ? 200.0 : 280.0), isDesktopLike ? 400.0 : 520.0)
-        .toDouble();
+    final double keyboardBottomPadding = isPhone
+        ? (bottomInset + 28.0).clamp(28.0, 56.0).toDouble()
+        : 50.0;
+    final double keyboardHeight =
+        (mediaSize.height * (isDesktopLike ? 0.34 : (isPhone ? 0.34 : 0.48)))
+            .clamp(
+              isDesktopLike ? 240.0 : (isPhone ? 200.0 : 280.0),
+              isDesktopLike ? 400.0 : 520.0,
+            )
+            .toDouble();
     final error = _errorMessage(l10n);
 
     return Focus(
@@ -437,94 +495,185 @@ class _StockPruScreenState extends State<StockPruScreen> {
                             color: Colors.white.withAlpha(150),
                             child: LayoutBuilder(
                               builder: (context, constraints) {
-                                return SingleChildScrollView(
-                                  padding: EdgeInsets.fromLTRB(
-                                    isPhone ? 16 : 24,
-                                    isPhone ? 16 : 28,
-                                    isPhone ? 16 : 24,
-                                    isPhone ? 8 : 12,
-                                  ),
-                                  child: ConstrainedBox(
-                                    constraints: BoxConstraints(minHeight: constraints.maxHeight - 20),
-                                    child: Center(
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                                        children: [
-                                          Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                IconButton(
-                                                  key: _copyButtonKey,
-                                                  onPressed: () => unawaited(_copyToClipboard(l10n)),
-                                                  tooltip: l10n.basicHistoryCopy,
-                                                  icon: const Icon(Icons.content_copy_outlined),
-                                                  color: _themeManager.displayTextColor,
-                                                ),
-                                                IconButton(
-                                                  key: _saveButtonKey,
-                                                  onPressed: () => unawaited(_saveToFile(l10n)),
-                                                  tooltip: l10n.basicHistorySave,
-                                                  icon: const Icon(Icons.save_alt_outlined),
-                                                  color: _themeManager.displayTextColor,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Wrap(
-                                            spacing: 8,
-                                            runSpacing: 8,
+                                WidgetsBinding.instance.addPostFrameCallback((
+                                  _,
+                                ) {
+                                  if (mounted) _updateScrollIndicators();
+                                });
+                                return Stack(
+                                  children: [
+                                    SingleChildScrollView(
+                                      controller: _scrollController,
+                                      padding: EdgeInsets.fromLTRB(
+                                        isPhone ? 16 : 24,
+                                        isPhone ? 16 : 28,
+                                        isPhone ? 16 : 24,
+                                        isPhone ? 8 : 12,
+                                      ),
+                                      child: ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          minHeight: constraints.maxHeight - 20,
+                                        ),
+                                        child: Center(
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
                                             children: [
-                                              for (final mode in StockPruMode.values)
-                                                _buildModeChip(l10n, mode),
-                                            ],
-                                          ),
-                                          SizedBox(height: isPhone ? 12 : 16),
-                                          for (final field in _inputFieldsForMode(state.mode)) ...[
-                                            _buildFieldCard(l10n, field),
-                                            SizedBox(height: isPhone ? 8 : 12),
-                                          ],
-                                          if (error != null)
-                                            Padding(
-                                              padding: EdgeInsets.only(bottom: isPhone ? 8 : 12),
-                                              child: Text(
-                                                error,
-                                                style: const TextStyle(
-                                                  color: Colors.redAccent,
-                                                  fontWeight: FontWeight.w600,
+                                              Align(
+                                                alignment:
+                                                    Alignment.centerRight,
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    IconButton(
+                                                      key: _copyButtonKey,
+                                                      onPressed: () =>
+                                                          unawaited(
+                                                            _copyToClipboard(
+                                                              l10n,
+                                                            ),
+                                                          ),
+                                                      tooltip:
+                                                          l10n.basicHistoryCopy,
+                                                      icon: const Icon(
+                                                        Icons
+                                                            .content_copy_outlined,
+                                                      ),
+                                                      color: _themeManager
+                                                          .displayTextColor,
+                                                    ),
+                                                    IconButton(
+                                                      key: _saveButtonKey,
+                                                      onPressed: () =>
+                                                          unawaited(
+                                                            _saveToFile(l10n),
+                                                          ),
+                                                      tooltip:
+                                                          l10n.basicHistorySave,
+                                                      icon: const Icon(
+                                                        Icons.save_alt_outlined,
+                                                      ),
+                                                      color: _themeManager
+                                                          .displayTextColor,
+                                                    ),
+                                                  ],
                                                 ),
                                               ),
-                                            )
-                                          else if (state.mode == StockPruMode.classic) ...[
-                                            _buildResultCard(l10n.stockPruNewQty, state.newQty),
-                                            SizedBox(height: isPhone ? 8 : 12),
-                                            _buildResultCard(l10n.stockPruNewPru, state.newPru),
-                                            SizedBox(height: isPhone ? 8 : 12),
-                                            _buildResultCard(l10n.stockPruTotalInvested, state.totalInvested),
-                                            SizedBox(height: isPhone ? 8 : 12),
-                                            _buildResultCard(
-                                              l10n.stockPruVariation,
-                                              state.pruVariationPercent,
-                                              suffix: ' %',
-                                            ),
-                                          ] else ...[
-                                            _buildResultCard(l10n.stockPruSharesToBuy, state.sharesToBuy),
-                                            SizedBox(height: isPhone ? 8 : 12),
-                                            _buildResultCard(l10n.stockPruCapitalNeeded, state.capitalNeeded),
-                                          ],
-                                        ],
+                                              Wrap(
+                                                spacing: 8,
+                                                runSpacing: 8,
+                                                children: [
+                                                  for (final mode
+                                                      in StockPruMode.values)
+                                                    _buildModeChip(l10n, mode),
+                                                ],
+                                              ),
+                                              SizedBox(
+                                                height: isPhone ? 12 : 16,
+                                              ),
+                                              for (final field
+                                                  in _inputFieldsForMode(
+                                                    state.mode,
+                                                  )) ...[
+                                                _buildFieldCard(l10n, field),
+                                                SizedBox(
+                                                  height: isPhone ? 8 : 12,
+                                                ),
+                                              ],
+                                              if (error != null)
+                                                Padding(
+                                                  padding: EdgeInsets.only(
+                                                    bottom: isPhone ? 8 : 12,
+                                                  ),
+                                                  child: Text(
+                                                    error,
+                                                    style: const TextStyle(
+                                                      color: Colors.redAccent,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                  ),
+                                                )
+                                              else if (state.mode ==
+                                                  StockPruMode.classic) ...[
+                                                _buildResultCard(
+                                                  l10n.stockPruNewQty,
+                                                  state.newQty,
+                                                ),
+                                                SizedBox(
+                                                  height: isPhone ? 8 : 12,
+                                                ),
+                                                _buildResultCard(
+                                                  l10n.stockPruNewPru,
+                                                  state.newPru,
+                                                ),
+                                                SizedBox(
+                                                  height: isPhone ? 8 : 12,
+                                                ),
+                                                _buildResultCard(
+                                                  l10n.stockPruTotalInvested,
+                                                  state.totalInvested,
+                                                ),
+                                                SizedBox(
+                                                  height: isPhone ? 8 : 12,
+                                                ),
+                                                _buildResultCard(
+                                                  l10n.stockPruVariation,
+                                                  state.pruVariationPercent,
+                                                  suffix: ' %',
+                                                ),
+                                              ] else ...[
+                                                _buildResultCard(
+                                                  l10n.stockPruSharesToBuy,
+                                                  state.sharesToBuy,
+                                                ),
+                                                SizedBox(
+                                                  height: isPhone ? 8 : 12,
+                                                ),
+                                                _buildResultCard(
+                                                  l10n.stockPruCapitalNeeded,
+                                                  state.capitalNeeded,
+                                                ),
+                                              ],
+                                            ],
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
+                                    if (_canScrollDown || _canScrollUp)
+                                      Positioned(
+                                        right: 2,
+                                        bottom: 4,
+                                        child: IconButton(
+                                          onPressed:
+                                              _scrollToIndicatorDirection,
+                                          icon: Icon(
+                                            _canScrollDown
+                                                ? Icons.keyboard_arrow_down
+                                                : Icons.keyboard_arrow_up,
+                                          ),
+                                          color: _themeManager.displayTextColor,
+                                          style: IconButton.styleFrom(
+                                            backgroundColor: Colors.white
+                                                .withAlpha(220),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
                                 );
                               },
                             ),
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsets.fromLTRB(8, isPhone ? 2 : 5, 8, keyboardBottomPadding),
+                          padding: EdgeInsets.fromLTRB(
+                            8,
+                            isPhone ? 2 : 5,
+                            8,
+                            keyboardBottomPadding,
+                          ),
                           child: SizedBox(
                             height: keyboardHeight,
                             child: Row(
@@ -534,26 +683,51 @@ class _StockPruScreenState extends State<StockPruScreen> {
                                   flex: 3,
                                   child: SizedBox.expand(
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
                                       children: [
-                                        Expanded(child: Row(children: [_buildButton('C'), _buildButton('⌫')])),
                                         Expanded(
                                           child: Row(
-                                            children: [_buildButton('7'), _buildButton('8'), _buildButton('9')],
+                                            children: [
+                                              _buildButton('C'),
+                                              _buildButton('⌫'),
+                                            ],
                                           ),
                                         ),
                                         Expanded(
                                           child: Row(
-                                            children: [_buildButton('4'), _buildButton('5'), _buildButton('6')],
+                                            children: [
+                                              _buildButton('7'),
+                                              _buildButton('8'),
+                                              _buildButton('9'),
+                                            ],
                                           ),
                                         ),
                                         Expanded(
                                           child: Row(
-                                            children: [_buildButton('1'), _buildButton('2'), _buildButton('3')],
+                                            children: [
+                                              _buildButton('4'),
+                                              _buildButton('5'),
+                                              _buildButton('6'),
+                                            ],
                                           ),
                                         ),
                                         Expanded(
-                                          child: Row(children: [_buildButton('0'), _buildButton(symbols.decimalSep)]),
+                                          child: Row(
+                                            children: [
+                                              _buildButton('1'),
+                                              _buildButton('2'),
+                                              _buildButton('3'),
+                                            ],
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Row(
+                                            children: [
+                                              _buildButton('0'),
+                                              _buildButton(symbols.decimalSep),
+                                            ],
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -569,7 +743,11 @@ class _StockPruScreenState extends State<StockPruScreen> {
                 ),
               ),
               if (_themeManager.isUnsplashBackgroundActive)
-                const Positioned(bottom: 16, right: 16, child: PhotoCreditLink()),
+                const Positioned(
+                  bottom: 16,
+                  right: 16,
+                  child: PhotoCreditLink(),
+                ),
             ],
           ),
         ),
