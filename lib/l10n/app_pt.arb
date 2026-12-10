@@ -327,5 +327,26 @@
   "percentageBill": "Valor da conta",
   "percentageTipRate": "Taxa de gorjeta",
   "percentageTipAmount": "Valor da gorjeta",
-  "percentageTotal": "Total com gorjeta"
+  "percentageTotal": "Total com gorjeta",
+  "menuSubSectionBourse": "Bolsa",
+  "menuStockPru": "PRU e reforço",
+  "stockPruTitle": "Calculadora de PRU",
+  "stockPruModeClassic": "Novo PRU",
+  "stockPruModeTarget": "PRU objetivo",
+  "stockPruCurrentQty": "Ações atuais",
+  "stockPruCurrentPru": "PRU atual",
+  "stockPruBuyQty": "Quantidade a comprar",
+  "stockPruBuyPrice": "Preço de compra",
+  "stockPruFees": "Taxas de corretagem",
+  "stockPruTargetPru": "PRU objetivo",
+  "stockPruNewQty": "Novo número de ações",
+  "stockPruNewPru": "Novo PRU",
+  "stockPruTotalInvested": "Total investido",
+  "stockPruVariation": "Variação do PRU",
+  "stockPruSharesToBuy": "Ações a comprar",
+  "stockPruCapitalNeeded": "Capital necessário",
+  "stockPruErrorInvalidQty": "Introduza um número válido de ações.",
+  "stockPruErrorImpossibleTarget": "Este PRU objetivo não é alcançável com o preço indicado.",
+  "stockPruErrorTargetEqualsPrice": "O PRU objetivo deve diferir do preço de mercado."
 }
+

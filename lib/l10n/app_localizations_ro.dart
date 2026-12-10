@@ -796,4 +796,67 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get percentageTotal => 'Total cu bacșiș';
+
+  @override
+  String get menuSubSectionBourse => 'Bursă';
+
+  @override
+  String get menuStockPru => 'PRU și întărire';
+
+  @override
+  String get stockPruTitle => 'Calculator PRU';
+
+  @override
+  String get stockPruModeClassic => 'PRU nou';
+
+  @override
+  String get stockPruModeTarget => 'PRU țintă';
+
+  @override
+  String get stockPruCurrentQty => 'Acțiuni curente';
+
+  @override
+  String get stockPruCurrentPru => 'PRU curent';
+
+  @override
+  String get stockPruBuyQty => 'Cantitate de cumpărat';
+
+  @override
+  String get stockPruBuyPrice => 'Preț de cumpărare';
+
+  @override
+  String get stockPruFees => 'Comisioane';
+
+  @override
+  String get stockPruTargetPru => 'PRU țintă';
+
+  @override
+  String get stockPruNewQty => 'Noul număr de acțiuni';
+
+  @override
+  String get stockPruNewPru => 'PRU nou';
+
+  @override
+  String get stockPruTotalInvested => 'Total investit';
+
+  @override
+  String get stockPruVariation => 'Variația PRU';
+
+  @override
+  String get stockPruSharesToBuy => 'Acțiuni de cumpărat';
+
+  @override
+  String get stockPruCapitalNeeded => 'Capital necesar';
+
+  @override
+  String get stockPruErrorInvalidQty =>
+      'Introduceți un număr valid de acțiuni.';
+
+  @override
+  String get stockPruErrorImpossibleTarget =>
+      'Acest PRU țintă nu poate fi atins cu prețul dat.';
+
+  @override
+  String get stockPruErrorTargetEqualsPrice =>
+      'PRU-ul țintă trebuie să difere de prețul pieței.';
 }

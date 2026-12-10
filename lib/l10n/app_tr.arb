@@ -327,5 +327,26 @@
   "percentageBill": "Hesap tutarı",
   "percentageTipRate": "Bahşiş oranı",
   "percentageTipAmount": "Bahşiş tutarı",
-  "percentageTotal": "Bahşişli toplam"
+  "percentageTotal": "Bahşişli toplam",
+  "menuSubSectionBourse": "Borsa",
+  "menuStockPru": "Maliyet & takviye",
+  "stockPruTitle": "PRU hesaplayıcı",
+  "stockPruModeClassic": "Yeni PRU",
+  "stockPruModeTarget": "Hedef PRU",
+  "stockPruCurrentQty": "Mevcut hisse",
+  "stockPruCurrentPru": "Mevcut PRU",
+  "stockPruBuyQty": "Alınacak miktar",
+  "stockPruBuyPrice": "Alış fiyatı",
+  "stockPruFees": "Komisyon",
+  "stockPruTargetPru": "Hedef PRU",
+  "stockPruNewQty": "Yeni hisse adedi",
+  "stockPruNewPru": "Yeni PRU",
+  "stockPruTotalInvested": "Toplam yatırım",
+  "stockPruVariation": "PRU değişimi",
+  "stockPruSharesToBuy": "Alınacak hisse",
+  "stockPruCapitalNeeded": "Gerekli sermaye",
+  "stockPruErrorInvalidQty": "Geçerli bir hisse adedi girin.",
+  "stockPruErrorImpossibleTarget": "Bu hedef PRU verilen fiyatla ulaşılamaz.",
+  "stockPruErrorTargetEqualsPrice": "Hedef PRU piyasa fiyatından farklı olmalıdır."
 }
+

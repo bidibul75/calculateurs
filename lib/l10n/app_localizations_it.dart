@@ -794,4 +794,66 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get percentageTotal => 'Totale con mancia';
+
+  @override
+  String get menuSubSectionBourse => 'Borsa';
+
+  @override
+  String get menuStockPru => 'PRU e rinforzo';
+
+  @override
+  String get stockPruTitle => 'Calcolatore PRU';
+
+  @override
+  String get stockPruModeClassic => 'Nuovo PRU';
+
+  @override
+  String get stockPruModeTarget => 'PRU obiettivo';
+
+  @override
+  String get stockPruCurrentQty => 'Azioni attuali';
+
+  @override
+  String get stockPruCurrentPru => 'PRU attuale';
+
+  @override
+  String get stockPruBuyQty => 'Quantità da acquistare';
+
+  @override
+  String get stockPruBuyPrice => 'Prezzo di acquisto';
+
+  @override
+  String get stockPruFees => 'Commissioni';
+
+  @override
+  String get stockPruTargetPru => 'PRU obiettivo';
+
+  @override
+  String get stockPruNewQty => 'Nuovo numero di azioni';
+
+  @override
+  String get stockPruNewPru => 'Nuovo PRU';
+
+  @override
+  String get stockPruTotalInvested => 'Totale investito';
+
+  @override
+  String get stockPruVariation => 'Variazione PRU';
+
+  @override
+  String get stockPruSharesToBuy => 'Azioni da acquistare';
+
+  @override
+  String get stockPruCapitalNeeded => 'Capitale necessario';
+
+  @override
+  String get stockPruErrorInvalidQty => 'Inserire un numero di azioni valido.';
+
+  @override
+  String get stockPruErrorImpossibleTarget =>
+      'Questo PRU obiettivo non è raggiungibile con il prezzo indicato.';
+
+  @override
+  String get stockPruErrorTargetEqualsPrice =>
+      'Il PRU obiettivo deve differire dal prezzo di mercato.';
 }

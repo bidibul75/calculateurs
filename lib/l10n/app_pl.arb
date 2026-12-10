@@ -327,5 +327,26 @@
   "percentageBill": "Kwota rachunku",
   "percentageTipRate": "Procent napiwku",
   "percentageTipAmount": "Kwota napiwku",
-  "percentageTotal": "Suma z napiwkiem"
+  "percentageTotal": "Suma z napiwkiem",
+  "menuSubSectionBourse": "Giełda",
+  "menuStockPru": "PRU i dokupienie",
+  "stockPruTitle": "Kalkulator PRU",
+  "stockPruModeClassic": "Nowy PRU",
+  "stockPruModeTarget": "Docelowy PRU",
+  "stockPruCurrentQty": "Obecne akcje",
+  "stockPruCurrentPru": "Obecny PRU",
+  "stockPruBuyQty": "Ilość do kupienia",
+  "stockPruBuyPrice": "Cena zakupu",
+  "stockPruFees": "Prowizja",
+  "stockPruTargetPru": "Docelowy PRU",
+  "stockPruNewQty": "Nowa liczba akcji",
+  "stockPruNewPru": "Nowy PRU",
+  "stockPruTotalInvested": "Całkowita inwestycja",
+  "stockPruVariation": "Zmiana PRU",
+  "stockPruSharesToBuy": "Akcje do kupienia",
+  "stockPruCapitalNeeded": "Wymagany kapitał",
+  "stockPruErrorInvalidQty": "Podaj prawidłową liczbę akcji.",
+  "stockPruErrorImpossibleTarget": "Tego docelowego PRU nie da się osiągnąć przy podanej cenie.",
+  "stockPruErrorTargetEqualsPrice": "Docelowy PRU musi różnić się od ceny rynkowej."
 }
+

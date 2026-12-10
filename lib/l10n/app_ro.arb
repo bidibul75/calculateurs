@@ -327,5 +327,26 @@
   "percentageBill": "Suma notei",
   "percentageTipRate": "Procent de bacșiș",
   "percentageTipAmount": "Suma bacșișului",
-  "percentageTotal": "Total cu bacșiș"
+  "percentageTotal": "Total cu bacșiș",
+  "menuSubSectionBourse": "Bursă",
+  "menuStockPru": "PRU și întărire",
+  "stockPruTitle": "Calculator PRU",
+  "stockPruModeClassic": "PRU nou",
+  "stockPruModeTarget": "PRU țintă",
+  "stockPruCurrentQty": "Acțiuni curente",
+  "stockPruCurrentPru": "PRU curent",
+  "stockPruBuyQty": "Cantitate de cumpărat",
+  "stockPruBuyPrice": "Preț de cumpărare",
+  "stockPruFees": "Comisioane",
+  "stockPruTargetPru": "PRU țintă",
+  "stockPruNewQty": "Noul număr de acțiuni",
+  "stockPruNewPru": "PRU nou",
+  "stockPruTotalInvested": "Total investit",
+  "stockPruVariation": "Variația PRU",
+  "stockPruSharesToBuy": "Acțiuni de cumpărat",
+  "stockPruCapitalNeeded": "Capital necesar",
+  "stockPruErrorInvalidQty": "Introduceți un număr valid de acțiuni.",
+  "stockPruErrorImpossibleTarget": "Acest PRU țintă nu poate fi atins cu prețul dat.",
+  "stockPruErrorTargetEqualsPrice": "PRU-ul țintă trebuie să difere de prețul pieței."
 }
+

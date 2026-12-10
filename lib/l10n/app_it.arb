@@ -332,5 +332,26 @@
   "percentageBill": "Importo del conto",
   "percentageTipRate": "Percentuale di mancia",
   "percentageTipAmount": "Importo della mancia",
-  "percentageTotal": "Totale con mancia"
+  "percentageTotal": "Totale con mancia",
+  "menuSubSectionBourse": "Borsa",
+  "menuStockPru": "PRU e rinforzo",
+  "stockPruTitle": "Calcolatore PRU",
+  "stockPruModeClassic": "Nuovo PRU",
+  "stockPruModeTarget": "PRU obiettivo",
+  "stockPruCurrentQty": "Azioni attuali",
+  "stockPruCurrentPru": "PRU attuale",
+  "stockPruBuyQty": "Quantità da acquistare",
+  "stockPruBuyPrice": "Prezzo di acquisto",
+  "stockPruFees": "Commissioni",
+  "stockPruTargetPru": "PRU obiettivo",
+  "stockPruNewQty": "Nuovo numero di azioni",
+  "stockPruNewPru": "Nuovo PRU",
+  "stockPruTotalInvested": "Totale investito",
+  "stockPruVariation": "Variazione PRU",
+  "stockPruSharesToBuy": "Azioni da acquistare",
+  "stockPruCapitalNeeded": "Capitale necessario",
+  "stockPruErrorInvalidQty": "Inserire un numero di azioni valido.",
+  "stockPruErrorImpossibleTarget": "Questo PRU obiettivo non è raggiungibile con il prezzo indicato.",
+  "stockPruErrorTargetEqualsPrice": "Il PRU obiettivo deve differire dal prezzo di mercato."
 }
+
