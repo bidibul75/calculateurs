@@ -62,6 +62,26 @@ void main() {
     expect(controller.state.historyEntries.first.displayText, '6 x 7 = 42');
   });
 
+  test('adds intermediate calculations to history when chaining operators', () {
+    final controller = CalculatorController();
+
+    controller.onButtonPressed('1');
+    controller.onButtonPressed('+');
+    controller.onButtonPressed('2');
+    controller.onButtonPressed('+');
+
+    expect(controller.state.history, '3 +');
+    expect(controller.state.historyEntries.first.displayText, '1 + 2 = 3');
+    expect(controller.state.historyEntries.first.resultClean, '3');
+
+    controller.onButtonPressed('4');
+    controller.onButtonPressed('=');
+
+    expect(controller.state.output, '7');
+    expect(controller.state.historyEntries[0].displayText, '3 + 4 = 7');
+    expect(controller.state.historyEntries[1].displayText, '1 + 2 = 3');
+  });
+
   test('marks repeating division results as approximate in history', () {
     final controller = CalculatorController();
 

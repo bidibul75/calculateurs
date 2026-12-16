@@ -421,6 +421,18 @@ class CalculatorController extends ChangeNotifier {
           }
           // Update history with the intermediate result
           String history = "${intermediateResult.formatRound()} $canonicalOperator";
+          final intermediateHistory = CalculatorLogic.updateHistory(
+            _state.history,
+            _state.operation,
+            _state.num1Value != null ? _toCleanFromRational(_state.num1Value!) : _state.num1.toCleanMathString,
+            inputClean,
+            intermediateResult,
+          );
+          final updatedHistoryEntries = _prependHistoryEntry(
+            intermediateHistory,
+            intermediateResult,
+            exactResultValue: intermediateValue,
+          );
 
           // Set the intermediate result as the new num1 for the next operation
           _state = _state.copyWith(
@@ -429,6 +441,7 @@ class CalculatorController extends ChangeNotifier {
             currentInput: "",
             output: "",
             history: history,
+            historyEntries: updatedHistoryEntries,
             num2: "",
             operation2: "",
             currentInputValue: null,
