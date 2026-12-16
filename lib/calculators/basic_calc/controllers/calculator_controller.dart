@@ -243,7 +243,7 @@ class CalculatorController extends ChangeNotifier {
           _state = _state.copyWith(
             output: memVal,
             currentInput: memVal.toCleanMathString, // Clean for internal calculation
-            history: "",
+            history: _state.operation.isNotEmpty ? _state.history : "",
             currentInputValue: _state.memory,
           );
         }

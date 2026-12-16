@@ -127,6 +127,27 @@ void main() {
     expect(controller.state.currentInputValue, oneThird);
   });
 
+  test('memory recall preserves pending first operand and operator', () {
+    final controller = CalculatorController();
+
+    controller.onButtonPressed('5');
+    controller.onButtonPressed('M+');
+    controller.onButtonPressed('C');
+    controller.onButtonPressed('1');
+    controller.onButtonPressed('+');
+
+    controller.onButtonPressed('MR');
+
+    expect(controller.state.history, '1 + ');
+    expect(controller.state.output, '5');
+    expect(controller.state.operation, '+');
+
+    controller.onButtonPressed('=');
+
+    expect(controller.state.output, '6');
+    expect(controller.state.historyEntries.first.displayText, '1 + 5 = 6');
+  });
+
   test('keeps exact Rational values for unary reciprocal and square', () {
     final controller = CalculatorController();
     final oneThird = Rational.fromInt(1) / Rational.fromInt(3);
